@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation with jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { width: 300px; margin: auto; }
+    input { width: 100%; padding: 8px; margin: 8px 0; }
+    .error { color: red; font-size: 14px; }
+    button { padding: 10px; background: green; color: white; border: none; cursor: pointer; }
+    button:hover { background: darkgreen; }
+  </style>
+</head>
+<body>
+
+  <center><h2>Registration Form</h2></center>
+  <form id="myForm">
+    <label>Username:</label>
+    <input type="text" id="username" />
+    <span id="userError" class="error"></span>
+
+    <label>Email:</label>
+    <input type="email" id="email" />
+    <span id="emailError" class="error"></span>
+
+    <label>Password:</label>
+    <input type="password" id="password" />
+    <span id="passError" class="error"></span>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    $(document).ready(function() {
+      $("#myForm").on("submit", function(e) {
+        e.preventDefault(); 
+        let isValid = true;
+
+        if ($("#username").val().trim().length < 3) {
+          $("#userError").text("Username must be at least 3 characters");
+          isValid = false;
+        } else {
+          $("#userError").text("");
+        }
+
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!emailPattern.test($("#email").val().trim())) {
+          $("#emailError").text("Enter a valid email");
+          isValid = false;
+        } else {
+          $("#emailError").text("");
+        }
+
+        if ($("#password").val().length < 6) {
+          $("#passError").text("Password must be at least 6 characters");
+          isValid = false;
+        } else {
+          $("#passError").text("");
+        }
+
+        if (isValid) {
+          alert("Form submitted successfully!");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
